@@ -46,6 +46,29 @@ export interface ContactConfig {
   openingHoursIsPlaceholder: boolean;
 }
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+/**
+ * Prefixes local `/public` asset paths with `BASE_PATH` so unoptimized
+ * `<Image>` assets load cleanly on GitHub Pages project subpaths as well as
+ * during local development.
+ */
+export function withBasePath(assetPath: string): string {
+  if (
+    !assetPath ||
+    assetPath.startsWith('http://') ||
+    assetPath.startsWith('https://') ||
+    assetPath.startsWith('data:')
+  ) {
+    return assetPath;
+  }
+  const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  if (BASE_PATH && normalized.startsWith(`${BASE_PATH}/`)) {
+    return normalized;
+  }
+  return `${BASE_PATH}${normalized}`;
+}
+
 export const SITE_CONFIG = {
   name: "Sheny's Gift Shop",
   shortName: "Sheny's",
@@ -57,11 +80,11 @@ export const SITE_CONFIG = {
    * Swap these paths anytime if you update your logo or storefront photos.
    */
   assets: {
-    wordmarkTransparent: '/images/brand/logo-wordmark.png',
-    wordmarkYellow: '/images/brand/logo-wordmark-yellow.jpg',
-    mascotTransparent: '/images/brand/logo-mascot.png',
-    mascotYellow: '/images/brand/logo-mascot-yellow.jpg',
-    storefrontPhoto: '/images/store/storefront.jpg',
+    wordmarkTransparent: withBasePath('/images/brand/logo-wordmark.png'),
+    wordmarkYellow: withBasePath('/images/brand/logo-wordmark-yellow.jpg'),
+    mascotTransparent: withBasePath('/images/brand/logo-mascot.png'),
+    mascotYellow: withBasePath('/images/brand/logo-mascot-yellow.jpg'),
+    storefrontPhoto: withBasePath('/images/store/storefront.jpg'),
   },
   navigation: [
     { label: 'Home', href: '/' },

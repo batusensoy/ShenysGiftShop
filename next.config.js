@@ -1,26 +1,29 @@
 /** @type {import('next').NextConfig} */
+const isGithubPages = process.env.GITHUB_PAGES === 'true';
+
+/**
+ * Resolve basePath for GitHub Pages project deployments (e.g. /ShenysGiftShop)
+ * while keeping local development (`npm run dev`) at root `/`.
+ */
+const rawBasePath =
+  process.env.NEXT_PUBLIC_BASE_PATH !== undefined
+    ? process.env.NEXT_PUBLIC_BASE_PATH
+    : isGithubPages
+    ? '/ShenysGiftShop'
+    : '';
+
+const basePath = rawBasePath === '/' ? '' : rawBasePath.replace(/\/+$/, '');
+
 const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  basePath,
+  assetPrefix: basePath ? `${basePath}/` : undefined,
   images: {
-    // Allow crisp local photography optimization with responsive device sizes
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
-    imageSizes: [64, 128, 256, 384, 512],
+    unoptimized: true,
   },
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
-          },
-        ],
-      },
-    ];
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 

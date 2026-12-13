@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { withBasePath } from '@/config/site';
 import type { ImageBackdrop, PlaceholderMotif, Product } from '@/data/products';
 
 const BACKDROP_STYLES: Record<ImageBackdrop, string> = {
@@ -183,7 +184,7 @@ export function ProductImage({
           }`}
         >
           <Image
-            src={product.image}
+            src={withBasePath(product.image)}
             alt={product.imageAlt || product.name}
             fill
             sizes={sizes}
