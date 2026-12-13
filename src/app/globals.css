@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Sheny's Gift Shop — Central Brand Palette Tokens
+ *
+ * Extracted directly from the official Sheny's Gift Shop logo and physical storefront:
+ *  - Brand Yellow:  #FFFD74 (logo ground & yellow street sign)
+ *  - Brand Brown:   #563116 (logo ink & wordmark typography)
+ *  - Brand Sky:     #68CEFE (storefront scalloped awning)
+ *
+ * Update any token here to restyle the entire site consistently.
+ */
+:root {
+  /* Core Brand Colors */
+  --brand-yellow: #fffd74;
+  --brand-yellow-deep: #ece02f;
+  --brand-yellow-soft: #fffec4;
+
+  --brand-brown: #563116;
+  --brand-brown-deep: #381e0b;
+  --brand-brown-muted: #76553c;
+
+  --brand-sky: #68cefe;
+  --brand-sky-deep: #0e7bb5;
+  --brand-sky-soft: #eaf7ff;
+
+  /* Editorial Retail Surfaces */
+  --surface-canvas: #fffdf7;
+  --surface-warm: #f8f2e4;
+  --surface-card: #ffffff;
+
+  /* Borders & Focus */
+  --border-subtle: rgba(86, 49, 22, 0.12);
+  --border-strong: rgba(86, 49, 22, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--brand-brown-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--brand-brown-deep);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    color: var(--brand-brown-deep);
+  }
+
+  /* Accessible, high-contrast keyboard focus ring */
+  :focus-visible {
+    outline: 2.5px solid var(--brand-brown);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--brand-yellow);
+    color: var(--brand-brown-deep);
+  }
+}
+
+@layer utilities {
+  .border-brand-subtle {
+    border-color: var(--border-subtle);
+  }
+
+  .border-brand-strong {
+    border-color: var(--border-strong);
+  }
+
+  /* Subtle dot-grid studio backdrop for placeholder photo plates */
+  .studio-grid-bg {
+    background-image: radial-gradient(rgba(86, 49, 22, 0.1) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* Tabular numerals for hours & optional prices */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
